@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soal Gradien Garis Interaktif</title>
+  <style>
+    body {
+      background-color: #d5f5e3;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #145a32;
+      margin-bottom: 10px;
+    }
+
+    #container {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      padding: 20px;
+      width: 60%;
+      margin: 0 auto;
+    }
+
+    #graph {
+      border: 2px solid #27ae60;
+      border-radius: 10px;
+      background-color: #fefefe;
+      margin-top: 15px;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 100px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #28b463;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d8348;
+    }
+
+    #explanation {
+      display: none;
+      background-color: #e8f8f5;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="container">
+    <h2>Soal: Tentukan gradien garis pada gambar di bawah ini!</h2>
+
+    <canvas id="graph" width="400" height="300"></canvas>
+
+    <p>Masukkan nilai gradien (m):</p>
+    <input type="number" id="answer" step="0.1">
+    <button onclick="checkAnswer()">Periksa Jawaban</button>
+
+    <div id="result"></div>
+
+    <div id="explanation">
+      <h3>Penjelasan:</h3>
+      <p>Diketahui dua titik: P(-3, 4) dan A(5, -2).</p>
+      <p>Rumus gradien: <b>m = (y₂ - y₁) / (x₂ - x₁)</b></p>
+      <p>Substitusi nilai titik:</p>
+      <p>m = (-2 - 4) / (5 - (-3)) = (-6) / (8) = -3/4</p>
+      <p>✅ Jadi, gradien garis tersebut adalah <b>m = -3/4</b></p>
+    </div>
+  </div>
+
+  <script>
+    function drawGraph() {
+      const canvas = document.getElementById("graph");
+      const ctx = canvas.getContext("2d");
+      const scale = 20;
+
+      // Sumbu X dan Y
+      ctx.beginPath();
+      ctx.moveTo(200, 0);
+      ctx.lineTo(200, 300);
+      ctx.moveTo(0, 150);
+      ctx.lineTo(400, 150);
+      ctx.strokeStyle = "#7dcea0";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Tanda dan angka sumbu X
+      ctx.fillStyle = "#145a32";
+      ctx.font = "12px Poppins";
+      for (let i = -9; i <= 9; i++) {
+        const x = 200 + i * scale;
+        ctx.beginPath();
+        ctx.moveTo(x, 147);
+        ctx.lineTo(x, 153);
+        ctx.stroke();
+        if (i !== 0) ctx.fillText(i, x - 4, 165);
+      }
+
+      // Tanda dan angka sumbu Y
+      for (let j = -6; j <= 6; j++) {
+        const y = 150 - j * scale;
+        ctx.beginPath();
+        ctx.moveTo(197, y);
+        ctx.lineTo(203, y);
+        ctx.stroke();
+        if (j !== 0) ctx.fillText(j, 180, y + 4);
+      }
+
+      // Garis dari titik (-3,4) ke (5,-2)
+      const P = { x: 200 + (-3) * scale, y: 150 - (4) * scale };
+      const A = { x: 200 + (5) * scale, y: 150 - (-2) * scale };
+
+      ctx.beginPath();
+      ctx.moveTo(P.x, P.y);
+      ctx.lineTo(A.x, A.y);
+      ctx.strokeStyle = "#27ae60";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Titik P dan A
+      ctx.fillStyle = "red";
+      ctx.beginPath();
+      ctx.arc(P.x, P.y, 4, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(A.x, A.y, 4, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Label titik
+      ctx.fillStyle = "black";
+      ctx.fillText("P(-3, 4)", P.x - 40, P.y - 10);
+      ctx.fillText("A(5, -2)", A.x + 10, A.y + 15);
+    }
+
+    function checkAnswer() {
+      const answer = parseFloat(document.getElementById("answer").value);
+      const correct = -3 / 4;
+      const result = document.getElementById("result");
+      const explanation = document.getElementById("explanation");
+
+      if (Math.abs(answer - correct) < 0.01) {
+        result.innerHTML = "<p style='color:green;'>Benar! 🎉 Jawaban kamu tepat.</p>";
+      } else {
+        result.innerHTML = "<p style='color:red;'>Salah, coba lagi ya!</p>";
+      }
+
+      explanation.style.display = "block";
+    }
+
+    drawGraph();
+  </script>
+</body>
+</html>
